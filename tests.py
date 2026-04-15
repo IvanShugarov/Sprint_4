@@ -36,7 +36,9 @@ class TestBooksCollector:
         assert len(result) == expected_count
 
     def test_get_books_genre(self, new_collector):
-        assert new_collector.get_books_genre() == {}
+        new_collector.add_new_book("Оно")
+        new_collector.set_book_genre("Оно","Ужасы")
+        assert new_collector.get_books_genre() == {"Оно":"Ужасы"}
 
     
     def test_get_books_for_children_without_genre_age_rating(self, new_collector):
@@ -67,3 +69,18 @@ class TestBooksCollector:
         new_collector.add_book_in_favorites("Сияние")
         new_collector.delete_book_from_favorites("Оно")
         assert new_collector.get_list_of_favorites_books() == ["Сияние"]
+
+    def test_get_book_genre_get_genre_of_existing_book(self,new_collector):
+        name = "Мизери"
+        genre = "Ужасы"
+        new_collector.add_new_book(name)
+        new_collector.set_book_genre(name, genre)
+        assert new_collector.get_book_genre(name) == genre
+
+    def test_get_list_of_favorites_books_get_added_book(self,new_collector):
+        new_collector.add_new_book("Мизери")
+        new_collector.set_book_genre("Мизери", "Ужасы")
+        new_collector.add_new_book("Рататуй")
+        new_collector.set_book_genre("Рататуй", "Мультфильмы")
+        new_collector.add_book_in_favorites("Мизери")
+        assert new_collector.get_list_of_favorites_books()== ["Мизери"]
